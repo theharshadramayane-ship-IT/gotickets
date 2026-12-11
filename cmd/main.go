@@ -1,24 +1,24 @@
 package main
 
 import (
-	"fmt"
 	"log"
-	"os"
 
 	"github.com/joho/godotenv"
+
+	"gotickets/internal/config"
 )
 
 func main() {
-	
+	// .env load
 	if err := godotenv.Load(); err != nil {
 		log.Println("Warning: .env file not found, using system env")
 	}
 
-	port := os.Getenv("PORT")
-	if port == "" {
-		port = "8080"
-	}
+	// Config load
+	cfg := config.Load()
 
-	fmt.Printf("GoTickets server starting on port %s...\n", port)
-	
+	// Database connect
+	config.ConnectDatabase(cfg)
+
+	log.Printf("GoTickets server starting on port %s...", cfg.Port)
 }
